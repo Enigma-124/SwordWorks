@@ -1,11 +1,7 @@
 package enigma.swordworks.block;
 
 import enigma.swordworks.SwordWorks;
-import enigma.swordworks.material.AlloyBillet;
-import enigma.swordworks.material.AlloyFurnace;
-import enigma.swordworks.material.Fuel;
 import enigma.swordworks.material.FurnaceInventory;
-import enigma.swordworks.material.Material;
 import enigma.swordworks.material.MaterialInputs;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
@@ -15,7 +11,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     public static final int START = 0;
@@ -120,6 +115,7 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
         broadcastChanges();
         return true;
     }
+    @SuppressWarnings("unused")
     private static void give(Player player, ItemStack stack) {
         player.getInventory().add(stack);
         if (!stack.isEmpty()) {

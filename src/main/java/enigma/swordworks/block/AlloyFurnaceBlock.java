@@ -23,8 +23,6 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.core.component.DataComponents;
 
 public final class AlloyFurnaceBlock extends Block implements EntityBlock {
-    private static final int BATCH_TICKS = 200;
-
     public AlloyFurnaceBlock(Properties properties) {
         super(properties);
     }
@@ -76,8 +74,7 @@ public final class AlloyFurnaceBlock extends Block implements EntityBlock {
 
         return stack.has(DataComponents.COOKING_FUEL) ? Fuel.BASIC : Fuel.NONE;
     }
-
-
+    @SuppressWarnings("unused")
     private static void message(Player player, String text) {
         player.sendOverlayMessage(Component.literal(text));
     }
