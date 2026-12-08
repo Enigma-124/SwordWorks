@@ -42,23 +42,9 @@ public final class MaterialInputs {
         if (stack.is(AlloyBillet.ITEM)) {
             Material alloy = stack.get(AlloyBillet.ALLOY);
             furnace.addBillets(alloy, count);
-        } 
+        }
         else {
             furnace.add(get(stack), count);
         }
-    }
-
-    public static boolean load(AlloyFurnace furnace, ItemStack stack, int count){
-        if (furnace.isRunning() || count <= 0 || count > stack.getCount()) {
-            return false;
-        }
-
-        MaterialType type = get(stack);
-        if(type==null){
-            return false;
-        }
-        furnace.add(type, count);
-        stack.shrink(count);
-        return true;
     }
 }

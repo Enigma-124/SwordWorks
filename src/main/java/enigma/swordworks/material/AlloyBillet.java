@@ -10,7 +10,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -53,23 +52,13 @@ public final class AlloyBillet extends Item {
         stack.set(ALLOY, batch);
         stack.set(DataComponents.DYED_COLOR, new DyedItemColor(batch.color()));
         stack.set(DataComponents.LORE, new ItemLore(List.of(
-                                Component.literal(String.format(Locale.ROOT, "Hardness: %.2f", batch.hardness())),
-                                Component.literal(String.format(Locale.ROOT, "Toughness: %.2f", batch.toughness())),
-                                Component.literal(String.format(Locale.ROOT, "Density: %.2f", batch.density()))
-                        )));
+                Component.literal(String.format(Locale.ROOT, "Hardness: %.2f", batch.hardness())),
+                Component.literal(String.format(Locale.ROOT, "Toughness: %.2f", batch.toughness())),
+                Component.literal(String.format(Locale.ROOT, "Density: %.2f", batch.density()))
+        )));
         return stack;
     }
 
-    public boolean collect(AlloyFurnace furnace, Container inventory, int outputSlot){
-        if(!furnace.isReady() || !inventory.getItem(outputSlot).isEmpty()){
-            return false;
-        }
-
-        ItemStack billet = cast(furnace.finish());
-        inventory.setItem(outputSlot, billet);
-        inventory.setChanged();
-        return true;
-    }
 
     @Override
     public @NonNull Component getName(ItemStack stack){

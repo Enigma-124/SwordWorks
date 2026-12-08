@@ -1,0 +1,1163 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "swordworks:item/forge_handle"
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 0,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_0",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 1,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_1",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 2,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_2",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 3,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_3",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 4,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_4",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 5,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_5",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 6,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_6",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 7,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_7",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 8,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_8",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 9,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_9",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 10,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_10",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 11,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_11",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 12,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_12",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 13,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_13",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 14,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_14",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 15,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_15",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 16,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_16",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 17,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_17",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 18,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_18",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 19,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_19",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 20,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_20",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 21,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_21",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 22,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_22",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 23,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_23",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 24,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_24",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 25,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_25",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 26,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_26",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 27,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_27",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 28,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_28",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 29,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_29",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 30,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_30",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 31,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_31",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 32,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_32",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 33,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_33",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 34,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_34",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 35,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_35",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 36,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_36",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 37,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_37",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 38,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_38",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 39,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_39",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 40,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_40",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 41,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_41",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 42,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_42",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 43,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_43",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 44,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_44",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 45,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_45",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 46,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_46",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 47,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_47",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 48,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_48",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 49,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_49",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 50,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_50",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 51,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_51",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 52,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_52",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 53,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_53",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 54,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_54",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 55,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_55",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 56,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_56",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 57,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_57",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 58,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_58",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 59,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_59",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 60,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_60",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 61,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_61",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 62,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_62",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "minecraft:custom_model_data",
+        "index": 63,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "swordworks:item/forge_cell_63",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": 16777215
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

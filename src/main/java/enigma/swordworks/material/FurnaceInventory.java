@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import enigma.swordworks.block.AlloyFurnaceBlock;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -75,7 +76,7 @@ public final class FurnaceInventory extends SimpleContainer {
     }
 
     @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) {
+    public boolean canPlaceItem(int slot, @NonNull ItemStack stack) {
         return switch (slot) {
             case INPUT, INPUT_2, INPUT_3 -> MaterialInputs.accepts(stack);
             case FUEL -> AlloyFurnaceBlock.fuelOf(stack) != Fuel.NONE;
@@ -112,7 +113,7 @@ public final class FurnaceInventory extends SimpleContainer {
         int leftover = remaining - count;
         if (leftover == 0) {
             removeItemNoUpdate(OUTPUT);
-        } 
+        }
         else {
             Material rest = new Material(batch.comp(), batch.purity(), leftover, batch.name(), batch.blazeShare());
             setItem(OUTPUT, AlloyBillet.ITEM.cast(rest));
@@ -159,26 +160,7 @@ public final class FurnaceInventory extends SimpleContainer {
         return true;
     }
 
-    public boolean load(int count){
-        if (!MaterialInputs.load(furnace, getItem(INPUT), count)) {
-            return false;
-        }
 
-        setChanged();
-        return true;
-    }
-    public boolean loadOne(ItemStack held) {
-        if (!MaterialInputs.load(furnace, held, 1)) {
-            return false;
-        }
-
-        setChanged();
-        return true;
-    }
-
-    public boolean isRunning() {
-        return furnace.isRunning();
-    }
     public AlloyFurnace batch() {
         return furnace;
     }
@@ -187,8 +169,5 @@ public final class FurnaceInventory extends SimpleContainer {
         if(furnace.tick(fuel)){
             setChanged();
         }
-    }
-    public boolean collect(){
-        return AlloyBillet.ITEM.collect(furnace, this, OUTPUT);
     }
 }

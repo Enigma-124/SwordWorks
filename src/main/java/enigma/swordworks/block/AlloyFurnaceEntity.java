@@ -24,8 +24,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Optional;
 
 public final class AlloyFurnaceEntity extends BlockEntity {
-    private static final int TICKS_PER_FUEL = 100;
-
     private FurnaceInventory inventory = new FurnaceInventory();
     private Fuel fuel = Fuel.NONE;
     private int fuelTicks;
@@ -39,16 +37,6 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         return inventory;
     }
 
-    public boolean addFuel(Fuel next) {
-        if (next == Fuel.NONE || fuelTicks > 0) {
-            return false;
-        }
-
-        fuel = next;
-        fuelTicks = TICKS_PER_FUEL;
-        setChanged();
-        return true;
-    }
 
     public void tick() {
         if (!(getLevel() instanceof ServerLevel level)){
@@ -60,7 +48,9 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         boolean processing = batch.isRunning() && !batch.isReady();
 
         if (fuelTicks == 0) {
-            if (!processing || !lightFuel(level)) return;
+            if (!processing || !lightFuel(level)){
+                return;
+            }
         }
 
         if (processing) {
@@ -93,7 +83,7 @@ public final class AlloyFurnaceEntity extends BlockEntity {
 
         var context = new LootContext.Builder(params).create(Optional.empty());
         int duration = ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
-        if (duration <= 0){ 
+        if (duration <= 0){
             return false;
         }
         var remainder = stack.getItem().getCraftingRemainder();
@@ -102,7 +92,7 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         if (remainder != null) {
             if (inventory.getItem(slot).isEmpty()) {
                 inventory.setItem(slot, remainder.create());
-            } 
+            }
             else {
                 var pos = getBlockPos();
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), remainder.create());

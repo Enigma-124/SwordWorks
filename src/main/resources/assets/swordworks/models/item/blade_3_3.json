@@ -1,12 +1,7 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "swordworks:item/blade_3_3",
-    "tints": [
-      {
-        "type": "minecraft:dye",
-        "default": 16777215
-      }
-    ]
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "swordworks:item/blade_3_3",
+    "layer1": "swordworks:item/sword_grip"
   }
 }

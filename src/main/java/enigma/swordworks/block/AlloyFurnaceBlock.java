@@ -61,7 +61,7 @@ public final class AlloyFurnaceBlock extends Block implements EntityBlock {
     public static Fuel fuelOf(ItemStack stack) {
         if (stack.isEmpty()){
             return Fuel.NONE;
-        } 
+        }
         if (stack.is(Items.LAVA_BUCKET)){
             return Fuel.LAVA;
         }
@@ -73,9 +73,5 @@ public final class AlloyFurnaceBlock extends Block implements EntityBlock {
         }
 
         return stack.has(DataComponents.COOKING_FUEL) ? Fuel.BASIC : Fuel.NONE;
-    }
-    @SuppressWarnings("unused")
-    private static void message(Player player, String text) {
-        player.sendOverlayMessage(Component.literal(text));
     }
 }

@@ -4,7 +4,6 @@ import enigma.swordworks.SwordWorks;
 import enigma.swordworks.material.FurnaceInventory;
 import enigma.swordworks.material.MaterialInputs;
 import net.minecraft.world.Container;
-import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -26,7 +25,6 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     public AlloyFurnaceMenu(int id, Inventory playerInventory)
     {
         this(id, playerInventory, null);
-        addStandardInventorySlots(playerInventory, 8, 116);
     }
 
     private void addFurnaceSlot(int inventorySlot, int x, int y) {
@@ -55,7 +53,7 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     }
 
     private void updateData() {
-        if (entity == null){ 
+        if (entity == null){
             return;
         }
 
@@ -97,7 +95,9 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     }
 
     public boolean canPress(int button) {
-        if (button != START || state() == RUNNING || state() == READY) return false;
+        if (button != START || state() == RUNNING || state() == READY){
+            return false;
+        }
 
         return state() == LOADED || getSlot(0).hasItem() || getSlot(1).hasItem() || getSlot(2).hasItem();
     }
@@ -114,13 +114,6 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
         }
         broadcastChanges();
         return true;
-    }
-    @SuppressWarnings("unused")
-    private static void give(Player player, ItemStack stack) {
-        player.getInventory().add(stack);
-        if (!stack.isEmpty()) {
-            Containers.dropItemStack(player.level(), player.getX(), player.getY(), player.getZ(), stack);
-        }
     }
 
     @Override
@@ -140,23 +133,23 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
 
         if (index < 5) {
             moved = moveItemStackTo(stack, 5, slots.size(), true);
-        } 
+        }
         else if (MaterialInputs.accepts(stack)) {
             moved = moveItemStackTo(stack, 0, 3, false);
-        } 
+        }
         else if (getSlot(3).mayPlace(stack)) {
             moved = moveItemStackTo(stack, 3, 4, false);
-        } 
+        }
         else {
             return ItemStack.EMPTY;
         }
 
-        if (!moved){ 
+        if (!moved){
             return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) {
             source.set(ItemStack.EMPTY);
-        } 
+        }
         else {
             source.setChanged();
         }

@@ -3,6 +3,7 @@ package enigma.swordworks;
 import enigma.swordworks.block.AlloyFurnaceBlock;
 import enigma.swordworks.block.AlloyFurnaceEntity;
 import enigma.swordworks.material.AlloyBillet;
+import enigma.swordworks.material.AlloyCrafting;
 import enigma.swordworks.material.AlloyRegistry;
 import enigma.swordworks.material.Material;
 import net.fabricmc.api.ModInitializer;
@@ -32,10 +33,7 @@ public class SwordWorks implements ModInitializer {
 	public static final String MOD_ID = "swordworks";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	public static BlockEntityType<AlloyFurnaceEntity> ALLOY_FURNACE_ENTITY;
-	public static final MenuType<AlloyFurnaceMenu> ALLOY_FURNACE_MENU = Registry.register(
-					BuiltInRegistries.MENU,
-					id("alloy_furnace"),
-					new MenuType<>(AlloyFurnaceMenu::new, FeatureFlagSet.of()));
+	public static final MenuType<AlloyFurnaceMenu> ALLOY_FURNACE_MENU = Registry.register(BuiltInRegistries.MENU, id("alloy_furnace"), new MenuType<>(AlloyFurnaceMenu::new, FeatureFlagSet.of()));
 
 	@Override
 	public void onInitialize() {
@@ -60,6 +58,7 @@ public class SwordWorks implements ModInitializer {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> tab.accept(furnaceItem));
 
 		AlloyBillet billet = AlloyBillet.ITEM;
+		AlloyCrafting.register();
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tab -> {
 			tab.accept(carbon);
@@ -67,7 +66,7 @@ public class SwordWorks implements ModInitializer {
 			tab.accept(rawZinc);
 			tab.accept(tinIngot);
 			tab.accept(zincIngot);
-			tab.accept(billet.cast(new Material(AlloyRegistry.BRONZE.composition(), 0.80, 10.0, "Bronze")));
+			tab.accept(billet.cast(new Material(AlloyRegistry.BRONZE.composition(), 0.80, 1.0, "Bronze")));
 		});
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(tab -> {

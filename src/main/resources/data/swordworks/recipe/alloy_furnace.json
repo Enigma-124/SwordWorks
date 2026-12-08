@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:blast_furnace", "minecraft:copper_ingot"],
+  "result": {"id": "swordworks:alloy_furnace"}
+}
