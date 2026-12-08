@@ -93,8 +93,12 @@ public final class AlloyCrafting {
             return ItemStack.EMPTY;
         }
         var sword = product(SWORD, 1, alloy, shape.cells()/6.0);
-        double damage = 1 + alloy.hardness() + shape.span() * 0.18 + shape.offset() * 0.10;
-        double speed = Math.clamp(2.05 - alloy.density() * 0.022 - shape.cells() * 0.012 - shape.offset() * 0.035, 0.7, 2.0);
+        double breadth = Math.min(1.0, 2.0*(shape.joints()-shape.cells()+1)/(shape.cells()-1));
+        double length = Math.min(1.0, shape.span()/7.0);
+        double curve = Math.min(1.0, shape.imbalance()/1.5); 
+        double bulk = Math.min(1.0, (shape.cells()-2)/30.0);
+        double damage = 0.05 + 0.97*alloy.hardness()+0.28*length+0.60*breadth;
+        double speed = Math.clamp(1.90-0.028*alloy.density()-0.10*length - 0.30*breadth + 0.12*curve - 0.12*bulk, 0.85, 1.85);
         int durability = (int) Math.round(50 + alloy.toughness() * (36 + 0.7 * shape.cells() + shape.joints() * 0.8));
         var modifiers = sword.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY)
                 .withModifierAdded(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)

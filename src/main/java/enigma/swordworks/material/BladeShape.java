@@ -1,6 +1,6 @@
 package enigma.swordworks.material;
 
-public record BladeShape(int cells, double span, double offset, int joints) {
+public record BladeShape(int cells, double span, double imbalance, int joints) {
     public static final int ROOT = 59;
     private static final long LEFT = 0x0101010101010101L;
     private static final long RIGHT = 0x8080808080808080L;
@@ -22,11 +22,11 @@ public record BladeShape(int cells, double span, double offset, int joints) {
         for (int i = 0; i < 64; i++) {
             if ((mask & (1L << i)) == 0) continue;
             int x = i % 8 - ROOT % 8;
-            lateral += Math.abs(x);
+            lateral += x;
             farthest = Math.max(farthest, Math.hypot(x, 7 - i / 8));
         }
         int links = Long.bitCount(mask & ((mask & ~RIGHT) << 1))
                 + Long.bitCount(mask & (mask << 8));
-        return new BladeShape(count, farthest, lateral / (double) count, links);
+        return new BladeShape(count, farthest, Math.abs(lateral) / (double) count, links);
     }
 }
