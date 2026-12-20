@@ -1,7 +1,7 @@
 {
   "variants":{
     "": {
-      "model": "minecraft:block/iron_ore"
+      "model": "swordworks:block/tin_ore"
     }
   }
 }

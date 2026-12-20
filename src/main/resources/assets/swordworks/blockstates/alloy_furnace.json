@@ -1,5 +1,41 @@
 {
   "variants": {
-    "": { "model": "minecraft:block/blast_furnace" }
+    "facing=north,lit=false": {
+      "model": "swordworks:block/alloy_furnace"
+    },
+
+    "facing=east,lit=false": {
+      "model": "swordworks:block/alloy_furnace",
+      "y" : 90
+    },
+
+    "facing=south,lit=false": {
+      "model": "swordworks:block/alloy_furnace",
+      "y" : 180
+    },
+
+    "facing=west,lit=false": {
+      "model": "swordworks:block/alloy_furnace",
+      "y" : 270
+    },
+
+    "facing=north,lit=true": {
+      "model": "swordworks:block/alloy_furnace_on"
+    },
+
+    "facing=east,lit=true": {
+      "model": "swordworks:block/alloy_furnace_on",
+      "y" : 90
+    },
+
+    "facing=south,lit=true": {
+      "model": "swordworks:block/alloy_furnace_on",
+      "y" : 180
+    },
+
+    "facing=west,lit=true": {
+      "model": "swordworks:block/alloy_furnace_on",
+      "y" : 270
+    }
   }
 }

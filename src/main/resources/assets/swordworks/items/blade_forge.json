@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:block/smithing_table"
+    "model": "swordworks:block/blade_forge"
   }
 }

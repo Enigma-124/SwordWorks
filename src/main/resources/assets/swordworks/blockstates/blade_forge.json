@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
-      "model": "minecraft:block/smithing_table"
+    "facing=north": {
+      "model": "swordworks:block/blade_forge"
+    },
+
+    "facing=east": {
+      "model": "swordworks:block/blade_forge",
+      "y" : 90
+    },
+
+    "facing=south": {
+      "model": "swordworks:block/blade_forge",
+      "y" : 180
+    },
+
+    "facing=west": {
+      "model": "swordworks:block/blade_forge",
+      "y" : 270
     }
   }
 }

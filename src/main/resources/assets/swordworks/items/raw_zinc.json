@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/raw_copper"
+    "model": "swordworks:item/raw_zinc"
   }
 }

@@ -48,7 +48,16 @@ public class SwordWorks implements ModInitializer {
 		var furnaceId = id("alloy_furnace");
 		var blockKey = ResourceKey.create(Registries.BLOCK, furnaceId);
 
-		var furnaceBlock = Registry.register(BuiltInRegistries.BLOCK, blockKey,new AlloyFurnaceBlock(BlockBehaviour.Properties.of().strength(3.5F).setId(blockKey)));
+		var furnaceBlock = Registry.register(
+				BuiltInRegistries.BLOCK,
+				blockKey,
+				new AlloyFurnaceBlock(
+						BlockBehaviour.Properties.of()
+								.strength(3.5F)
+								.noOcclusion()
+						        .lightLevel(state ->
+										state.getValue(AlloyFurnaceBlock.LIT) ? 13:0)
+								.setId(blockKey)));
 
 		ALLOY_FURNACE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, furnaceId, FabricBlockEntityTypeBuilder.create(AlloyFurnaceEntity::new, furnaceBlock).build());
 

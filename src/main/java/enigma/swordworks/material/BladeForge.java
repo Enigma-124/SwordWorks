@@ -2,6 +2,7 @@ package enigma.swordworks.material;
 
 import enigma.swordworks.SwordWorks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,23 +16,40 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class BladeForge extends Block {
     public static BladeForge BLOCK;
     public static MenuType<ForgeMenu> MENU;
 
-    private BladeForge(Properties properties) { super(properties); }
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private BladeForge(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
 
     static void register() {
         var id = SwordWorks.id("blade_forge");
         var blockKey = ResourceKey.create(Registries.BLOCK, id);
         var itemKey = ResourceKey.create(Registries.ITEM, id);
         BLOCK = Registry.register(BuiltInRegistries.BLOCK, blockKey,
-                new BladeForge(Properties.of().strength(3).setId(blockKey)));
+                new BladeForge(Properties.of().strength(3).noOcclusion().setId(blockKey)));
         Registry.register(BuiltInRegistries.ITEM, itemKey,
                 new BlockItem(BLOCK, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
         MENU = Registry.register(BuiltInRegistries.MENU, id,

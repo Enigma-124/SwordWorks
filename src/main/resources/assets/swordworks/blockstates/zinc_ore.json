@@ -1,7 +1,7 @@
 {
   "variants":{
     "": {
-      "model": "minecraft:block/copper_ore"
+      "model": "swordworks:block/zinc_ore"
     }
   }
 }

@@ -4,6 +4,7 @@ import enigma.swordworks.SwordWorks;
 import enigma.swordworks.material.Fuel;
 import enigma.swordworks.material.FurnaceInventory;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -39,33 +40,44 @@ public final class AlloyFurnaceEntity extends BlockEntity {
 
 
     public void tick() {
-        if (!(getLevel() instanceof ServerLevel level)){
+        if (!(getLevel() instanceof ServerLevel level)) {
             return;
         }
+
         inventory.fillResult();
 
         var batch = inventory.batch();
         boolean processing = batch.isRunning() && !batch.isReady();
 
-        if (fuelTicks == 0) {
-            if (!processing || !lightFuel(level)){
-                return;
+        if (fuelTicks > 0) {
+            fuelTicks--;
+            if (fuelTicks == 0) {
+                fuel = Fuel.NONE;
             }
         }
 
-        if (processing) {
+        if (fuelTicks == 0 && processing) {
+            lightFuel(level);
+        }
+
+        boolean burning = fuelTicks > 0;
+        setLit(level, burning);
+
+        if (burning && processing) {
             inventory.tick(fuel);
             if (batch.isReady()) {
                 inventory.fillResult();
             }
         }
-
-        fuelTicks--;
-        if (fuelTicks == 0) {
-            fuel = Fuel.NONE;
-        }
-
         setChanged();
+    }
+
+    private void setLit(ServerLevel level, boolean lit){
+        BlockState state = getBlockState();
+        if(state.getValue(AlloyFurnaceBlock.LIT)==lit){
+            return;
+        }
+        level.setBlock(getBlockPos(), state.setValue(AlloyFurnaceBlock.LIT, lit), Block.UPDATE_ALL);
     }
 
     private boolean lightFuel(ServerLevel level) {
