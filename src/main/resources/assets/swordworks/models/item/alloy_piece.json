@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "metal": "swordworks:item/alloy_metal",
+    "particle": "swordworks:item/alloy_metal"
+  },
+  "elements": [
+    {
+      "from": [5.5, 5.5, 5],
+      "to": [10.5, 10.5, 11],
+      "faces": {
+        "up": {
+          "uv": [0, 0, 5, 6],
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [0, 0, 5, 6],
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "north": {
+          "uv": [0, 6, 5, 11],
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [0, 6, 5, 11],
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [0, 11, 6, 16],
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [0, 11, 6, 16],
+          "texture": "#metal",
+          "tintindex": 0
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [25, 35, 0],
+      "translation": [0, 0, 0],
+      "scale": [1.35, 1.35, 1.35]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 2, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "fixed": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

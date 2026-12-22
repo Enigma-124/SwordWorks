@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.math.MathContext;
 
 public final class AlloyFurnace {
     private final Map<MaterialType, BigDecimal> input = new LinkedHashMap<>();
@@ -67,19 +68,18 @@ public final class AlloyFurnace {
         this.amount = total;
     }
 
-    public void addBillets(Material alloy, int count) {
+    public void addPieces(Material alloy, int count) {
         if (running || count <= 0) {
-            throw new IllegalStateException("Cannot add billets to this batch");
+            throw new IllegalStateException("Cannot add pieces to this batch");
         }
 
-        BigDecimal units = BigDecimal.valueOf(count);
+        BigDecimal units = BigDecimal.valueOf(count).divide(BigDecimal.valueOf(AlloyData.PIECES_PER_INGOT),MathContext.DECIMAL128);
 
         for (var entry : alloy.comp().entrySet()) {
             BigDecimal fraction = BigDecimal.valueOf(entry.getValue());
-            input.merge(entry.getKey(), fraction.multiply(units), BigDecimal::add);
+            input.merge(entry.getKey(),fraction.multiply(units),BigDecimal::add);
         }
-
-        amount += count;
+        amount += count / AlloyData.PIECES_PER_INGOT;
     }
 
     public boolean canStart() {
@@ -123,9 +123,9 @@ public final class AlloyFurnace {
     }
 
     public int processingTime() {
-        int billets = Math.max(1, Math.toIntExact(Math.round(amount)));
-        return 240 + 20 * (billets - 1);
-    }
+        int ingots = Math.max(1,Math.toIntExact(Math.round(amount)));
+        return 240 + 20 * (ingots - 1);
+    }   
 
     public double purity() {
         if (requiredTicks <= 0){
@@ -153,8 +153,9 @@ public final class AlloyFurnace {
 
         Map<MaterialType, Double> comp = new LinkedHashMap<>();
 
+        BigDecimal total = input.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         for (var entry : input.entrySet()) {
-            comp.put(entry.getKey(), entry.getValue().doubleValue() / amount);
+            comp.put(entry.getKey(),entry.getValue().divide(total, MathContext.DECIMAL128).doubleValue());
         }
 
         Material result = new Material(comp, purity, amount, alloyName(), blazeShare);

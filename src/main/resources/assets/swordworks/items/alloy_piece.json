@@ -1,11 +1,11 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/iron_nugget",
+    "model": "swordworks:item/alloy_piece",
     "tints": [
       {
         "type": "minecraft:dye",
-        "default": 16777215
+        "default": 11184810
       }
     ]
   }

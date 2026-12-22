@@ -4,14 +4,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
 public final class MaterialInputs {
-    private MaterialInputs(){}
 
-    public static MaterialType get(ItemStack stack){
-        if(stack.isEmpty()){
+    private MaterialInputs() {}
+
+    public static MaterialType get(ItemStack stack) {
+        if (stack.isEmpty()) {
             return null;
         }
+
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        return switch (id){
+
+        return switch (id) {
             case "minecraft:iron_ingot" -> MaterialRegistry.IRON;
             case "minecraft:copper_ingot" -> MaterialRegistry.COPPER;
             case "minecraft:gold_ingot" -> MaterialRegistry.GOLD;
@@ -25,11 +28,12 @@ public final class MaterialInputs {
     }
 
     public static boolean accepts(ItemStack stack) {
-        if (stack.isEmpty()){
+        if (stack.isEmpty()) {
             return false;
         }
-        if (stack.is(AlloyBillet.ITEM)) {
-            Material alloy = stack.get(AlloyBillet.ALLOY);
+
+        if (stack.is(AlloyCrafting.PIECE)) {
+            Material alloy = stack.get(AlloyData.ALLOY);
             return alloy != null && !alloy.comp().isEmpty();
         }
 
@@ -39,11 +43,10 @@ public final class MaterialInputs {
     public static void addStack(AlloyFurnace furnace, ItemStack stack) {
         int count = stack.getCount();
 
-        if (stack.is(AlloyBillet.ITEM)) {
-            Material alloy = stack.get(AlloyBillet.ALLOY);
-            furnace.addBillets(alloy, count);
-        }
-        else {
+        if (stack.is(AlloyCrafting.PIECE)) {
+            Material alloy = stack.get(AlloyData.ALLOY);
+            furnace.addPieces(alloy, count);
+        } else {
             furnace.add(get(stack), count);
         }
     }

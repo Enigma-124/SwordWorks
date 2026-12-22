@@ -10,6 +10,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.NonNull;
 
 public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     public static final int START = 0;
@@ -30,7 +31,7 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     private void addFurnaceSlot(int inventorySlot, int x, int y) {
         addSlot(new Slot(this.inventory, inventorySlot, x, y) {
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NonNull ItemStack stack) {
                 return AlloyFurnaceMenu.this.inventory.canPlaceItem(inventorySlot, stack);
             }
         });
@@ -44,7 +45,7 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
         addFurnaceSlot(FurnaceInventory.INPUT,    10, 20);
         addFurnaceSlot(FurnaceInventory.INPUT_2,  10, 42);
         addFurnaceSlot(FurnaceInventory.INPUT_3,  10, 64);
-        addFurnaceSlot(FurnaceInventory.FUEL,     89, 69);
+        addFurnaceSlot(FurnaceInventory.FUEL, 93, 74);
         addFurnaceSlot(FurnaceInventory.RESULT,  148, 42);
 
         addStandardInventorySlots(playerInventory, 8, 116);
@@ -73,11 +74,11 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
 
         data.set(0, state);
         data.set(1, state == READY ? 100 : (int) (batch.progress() * 100));
-        data.set(2, entity.fuelTicks() > 0 ? 1 : 0);
+        data.set(2, entity.fuelLevel());
     }
 
-    public boolean isLit() {
-        return data.get(2) != 0;
+    public int fuelLevel() {
+        return data.get(2);
     }
 
     @Override
@@ -103,7 +104,7 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean clickMenuButton(Player player, int button) {
+    public boolean clickMenuButton(@NonNull Player player, int button) {
         if (entity == null || player.isSpectator() || !stillValid(player)) {
             return false;
         }
@@ -117,12 +118,12 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NonNull Player player) {
         return entity == null || Container.stillValidBlockEntity(entity, player);
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NonNull ItemStack quickMoveStack(@NonNull Player player, int index) {
         Slot source = getSlot(index);
         if (!source.hasItem()){
             return ItemStack.EMPTY;

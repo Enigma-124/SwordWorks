@@ -28,6 +28,7 @@ public final class AlloyFurnaceEntity extends BlockEntity {
     private FurnaceInventory inventory = new FurnaceInventory();
     private Fuel fuel = Fuel.NONE;
     private int fuelTicks;
+    private int fuelDuration;
 
     public AlloyFurnaceEntity(BlockPos pos, BlockState state) {
         super(SwordWorks.ALLOY_FURNACE_ENTITY, pos, state);
@@ -113,6 +114,7 @@ public final class AlloyFurnaceEntity extends BlockEntity {
 
         fuel = next;
         fuelTicks = duration;
+        fuelDuration = duration;
         return true;
     }
 
@@ -122,6 +124,7 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         output.store("inventory", FurnaceInventory.CODEC, inventory);
         output.putString("fuel", fuel.name());
         output.putInt("fuel_ticks", fuelTicks);
+        output.putInt("fuel_duration", fuelDuration);
     }
 
     @Override
@@ -140,8 +143,15 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         };
 
         fuelTicks = fuel == Fuel.NONE? 0: Math.max(0, input.getIntOr("fuel_ticks", 0));
+        fuelDuration = Math.max(fuelTicks, input.getIntOr("fuel_duration", fuelTicks));
     }
     public int fuelTicks() {
         return fuelTicks;
+    }
+    public int fuelLevel() {
+        if (fuelTicks <= 0 || fuelDuration <= 0) {
+            return 0;
+        }
+        return (int) Math.ceil(100.0 * fuelTicks / fuelDuration);
     }
 }

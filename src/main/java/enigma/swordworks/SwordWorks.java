@@ -2,10 +2,8 @@ package enigma.swordworks;
 
 import enigma.swordworks.block.AlloyFurnaceBlock;
 import enigma.swordworks.block.AlloyFurnaceEntity;
-import enigma.swordworks.material.AlloyBillet;
+import enigma.swordworks.material.AlloyData;
 import enigma.swordworks.material.AlloyCrafting;
-import enigma.swordworks.material.AlloyRegistry;
-import enigma.swordworks.material.Material;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -37,6 +35,7 @@ public class SwordWorks implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		AlloyData.register();
 		Item carbon = item("carbon");
 		Item rawTin = item("raw_tin");
 		Item rawZinc = item("raw_zinc");
@@ -65,8 +64,6 @@ public class SwordWorks implements ModInitializer {
 		var furnaceItem = Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(furnaceBlock, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> tab.accept(furnaceItem));
-
-		AlloyBillet billet = AlloyBillet.ITEM;
 		AlloyCrafting.register();
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tab -> {
@@ -75,7 +72,6 @@ public class SwordWorks implements ModInitializer {
 			tab.accept(rawZinc);
 			tab.accept(tinIngot);
 			tab.accept(zincIngot);
-			tab.accept(billet.cast(new Material(AlloyRegistry.BRONZE.composition(), 0.80, 1.0, "Bronze")));
 		});
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(tab -> {

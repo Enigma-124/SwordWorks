@@ -1,16 +1,17 @@
 package enigma.swordworks.client;
 
 import enigma.swordworks.block.AlloyFurnaceMenu;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.Slot;
+import org.jspecify.annotations.NonNull;
 
 public final class AlloyFurnaceScreen extends AbstractContainerScreen<AlloyFurnaceMenu> {
 
-    private final Button[] buttons = new Button[1];
+    private Button start;
 
     public AlloyFurnaceScreen(AlloyFurnaceMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 198);
@@ -20,70 +21,132 @@ public final class AlloyFurnaceScreen extends AbstractContainerScreen<AlloyFurna
     @Override
     protected void init() {
         super.init();
-        addButton(AlloyFurnaceMenu.START, "Start", 120, 72, 48);
-        updateButtons();
-    }
-    private void addButton(int id, String label, int x, int y, int width) {
-        buttons[id] = addRenderableWidget(
-                Button.builder(Component.literal(label), button -> {
+
+        start = addRenderableWidget(
+                Button.builder(Component.literal("Start"), button -> {
                     if (minecraft.gameMode != null) {
-                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, AlloyFurnaceMenu.START);
                     }
-                }).bounds(leftPos + x, topPos + y, width, 18).build()
+                }).bounds(leftPos + 120, topPos + 73, 48, 18).build()
         );
+        start.active = menu.canPress(AlloyFurnaceMenu.START);
     }
 
     @Override
     protected void containerTick() {
         super.containerTick();
-        updateButtons();
-    }
-
-    private void updateButtons() {
-        for (int id = 0; id < buttons.length; id++) {
-            buttons[id].active = menu.canPress(id);
-        }
+        start.active = menu.canPress(AlloyFurnaceMenu.START);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+        g.text(font, getTitle(), 8, 7, WorkshopGui.TEXT, false);
+        g.text(font, Component.translatable("container.inventory"), 8, 104, WorkshopGui.TEXT, false);
+    }
 
+    @Override
+    public void extractBackground(@NonNull GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractBackground(g, mouseX, mouseY, delta);
         int x = leftPos;
         int y = topPos;
-        graphics.fill(x, y, x + imageWidth, y + imageHeight, 0xFF494541);
-        graphics.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xFFD7CFC3);
+        WorkshopGui.panel(g, x, y, imageWidth, imageHeight);
+        WorkshopGui.divider(g, x + 7, y + 96, 162);
 
-        for (Slot slot : menu.slots) {
-            int sx = x + slot.x;
-            int sy = y + slot.y;
-            graphics.fill(sx - 1, sy - 1, sx + 17, sy + 17, 0xFFF4EDE3);
-            graphics.fill(sx - 1, sy - 1, sx + 16, sy + 16, 0xFF726C65);
+        drawPipes(g, x, y);
+        drawProgress(g, x, y);
+        drawFlame(g, x, y);
+
+        for (var slot : menu.slots) {
+            WorkshopGui.slot(g, x + slot.x, y + slot.y);
+        }
+    }
+
+    private void drawPipes(GuiGraphicsExtractor g, int x, int y) {
+        int dark = WorkshopGui.BRONZE_DARK;
+        int light = WorkshopGui.BRONZE_LIGHT;
+        int bronze = WorkshopGui.BRONZE;
+
+        for (int row = 28; row <= 72; row += 22) {
+            g.fill(x + 27, y + row - 3, x + 53, y + row + 4, dark);
+            g.fill(x + 27, y + row - 2, x + 53, y + row + 3, bronze);
+            g.fill(x + 27, y + row - 2, x + 53, y + row - 1, light);
         }
 
-        int pipe = 0xFF645D54;
+        g.fill(x + 47, y + 25, x + 54, y + 76, dark);
+        g.fill(x + 48, y + 26, x + 53, y + 75, bronze);
+        g.fill(x + 48, y + 26, x + 49, y + 75, light);
+        g.fill(x + 53, y + 47, x + 64, y + 54, dark);
+        g.fill(x + 53, y + 48, x + 64, y + 53, bronze);
+        g.fill(x + 53, y + 48, x + 64, y + 49, light);
+    }
 
-        for (int rowY : new int[]{28, 50, 72}) {
-            graphics.fill(x + 28, y + rowY - 1, x + 53, y + rowY + 2, pipe);
-        }
-        graphics.fill(x + 51, y + 28, x + 54, y + 74, pipe);
-        graphics.fill(x + 53, y + 49, x + 63, y + 52, pipe);
-
-        int arrowX = x + 63;
+    private void drawProgress(GuiGraphicsExtractor g, int x, int y) {
+        int arrowX = x + 62;
         int arrowY = y + 50;
-        int arrowWidth = 78;
-        int filled = arrowWidth * menu.progress() / 100;
 
-        for (int column = 0; column < arrowWidth; column++) {
-            int halfHeight = column < 61 ? 4 : 17 - (column - 61);
-            int color = column < filled ? 0xFFEBA345 : 0xFF81786C;
-            graphics.fill(arrowX + column, arrowY - halfHeight, arrowX + column + 1, arrowY + halfHeight + 1, color);
+        int width = 79;
+        int filled = width * menu.progress() / 100;
+
+        for (int i = 0; i < width; i++) {
+            int column = arrowX + i;
+            int height = i < 61 ? 5 : width - i;
+            int top = arrowY - height;
+            int bottom = arrowY + height;
+            g.fill(column, top, column + 1, bottom + 1, WorkshopGui.OUTLINE);
+
+            if (i >= filled) {
+                g.fill(column, top + 1, column + 1, bottom, WorkshopGui.IRON_DARK);
+                continue;
+            }
+
+            g.fill(column, top + 1, column + 1, bottom, 0xFFFF922B);
+
+            if (height >= 3) {
+                g.fill(column, top + 1, column + 1, top + 3, 0xFFFFC55C);
+                g.fill(column, bottom - 2, column + 1, bottom, 0xFFDC641A);
+            }
         }
+    }
 
-        int outer = menu.isLit() ? 0xFFDA6C25 : 0xFF797168;
-        int inner = menu.isLit() ? 0xFFFFCE59 : 0xFFAAA195;
-        graphics.fill(x + 94, y + 59, x + 100, y + 67, outer);
-        graphics.fill(x + 96, y + 56, x + 99, y + 64, outer);
-        graphics.fill(x + 96, y + 62, x + 99, y + 67, inner);
+    private void drawFlame(GuiGraphicsExtractor g, int x, int y) {
+        int fuel = menu.fuelLevel();
+        int fx = x + 101;
+        int fy = y + 71;
+        int flicker = fuel > 0 ? (int) ((System.nanoTime() / 150_000_000L) % 3) : 0;
+        int height = 12 + flicker;
+        int filled = (int) Math.ceil(height * fuel / 100.0);
+
+        for (int row = 0; row < height; row++) {
+            int width;
+            if (row < 5) {
+                width = 4;
+            }
+            else if (row < 8) {
+                width = 3;
+            }
+            else if (row < 10) {
+                width = 2;
+            }
+            else {
+                width = 1;
+            }
+
+            int py = fy - row;
+            int shift = row >= 8 ? 1 : 0;
+            int outer = row < filled ? 0xFFDC5017 : 0xFF68686A;
+
+            g.fill(fx - width + shift, py, fx + width + shift, py + 1, outer);
+
+            if (row < 7) {
+                int middle = row < filled ? 0xFFFF9627 : 0xFF818185;
+                int innerWidth = row < 4 ? 3 : 1;
+                g.fill(fx - innerWidth, py, fx + innerWidth, py + 1, middle);
+            }
+
+            if (row < 3) {
+                int inner = row < filled ? 0xFFFFE38A : 0xFFAAAAAD;
+                g.fill(fx - 1, py, fx + 1, py + 1, inner);
+            }
+        }
     }
 }

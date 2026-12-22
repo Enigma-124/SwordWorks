@@ -23,7 +23,7 @@ public record BladeShape(int cells, double span, double imbalance, int joints) {
             if ((mask & (1L << i)) == 0) continue;
             int x = i % 8 - ROOT % 8;
             lateral += x;
-            farthest = Math.max(farthest, Math.hypot(x, 7 - i / 8));
+            farthest = Math.max(farthest, Math.hypot(x, 7 - (double) i / 8));
         }
         int links = Long.bitCount(mask & ((mask & ~RIGHT) << 1))
                 + Long.bitCount(mask & (mask << 8));

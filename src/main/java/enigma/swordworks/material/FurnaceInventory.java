@@ -35,17 +35,19 @@ public final class FurnaceInventory extends SimpleContainer {
                     ItemStack.CODEC.optionalFieldOf("input_3")
                             .forGetter(inv -> inv.savedStack(INPUT_3)),
                     ItemStack.CODEC.optionalFieldOf("result")
-                            .forGetter(inv -> inv.savedStack(RESULT))
+                            .forGetter(inv -> inv.savedStack(RESULT)),
+                    Codec.intRange(0, Integer.MAX_VALUE)
+                            .optionalFieldOf("pending_pieces", 0).forGetter(inv -> inv.pendingPieces)
             ).apply(instance, FurnaceInventory::new));
 
     public FurnaceInventory() {
-        this(new AlloyFurnace(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+        this(new AlloyFurnace(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),0);
     }
 
-    private FurnaceInventory(AlloyFurnace furnace, Optional<ItemStack> input, Optional<ItemStack> output, Optional<ItemStack> fuel,
-                             Optional<ItemStack> input2, Optional<ItemStack> input3, Optional<ItemStack> result) {
+    private FurnaceInventory(AlloyFurnace furnace,Optional<ItemStack> input,Optional<ItemStack> output,Optional<ItemStack> fuel,Optional<ItemStack> input2,Optional<ItemStack> input3,Optional<ItemStack> result,int pendingPieces) {
         super(6);
         this.furnace = furnace;
+        this.pendingPieces = pendingPieces;
 
         input.ifPresent(stack -> setItem(INPUT, stack));
         output.ifPresent(stack -> setItem(OUTPUT, stack));
@@ -61,6 +63,7 @@ public final class FurnaceInventory extends SimpleContainer {
     }
 
     private final AlloyFurnace furnace;
+    private int pendingPieces;
     private Runnable onChange;
 
     public void onChange(Runnable action) {
@@ -87,36 +90,29 @@ public final class FurnaceInventory extends SimpleContainer {
         if (!getItem(RESULT).isEmpty()){
             return;
         }
-        if (getItem(OUTPUT).isEmpty()) {
+        if (pendingPieces == 0) {
             if (!furnace.isReady()){
                 return;
             }
-            setItem(OUTPUT, AlloyBillet.ITEM.cast(furnace.finish()));
+            Material batch = furnace.finish();
+            pendingPieces = AlloyData.pieceCount(batch.amount());
+            if(pendingPieces == 0){
+                setChanged();
+                return;
+            }
+            setItem(OUTPUT, AlloyCrafting.pieces(batch, 1));
         }
 
         ItemStack stored = getItem(OUTPUT);
-        Material batch = stored.get(AlloyBillet.ALLOY);
-        if (batch == null){
-            return;
+        if(stored.isEmpty()){
+            return ;
         }
-        int remaining = Math.toIntExact(Math.round(batch.amount() * stored.getCount()));
-        if (remaining <= 0){
-            return;
-        }
-
-        Material unit = new Material(batch.comp(), batch.purity(), 1.0, batch.name(), batch.blazeShare());
-
-        ItemStack result = AlloyBillet.ITEM.cast(unit);
-        int count = Math.min(remaining, result.getMaxStackSize());
+        int count = Math.min(pendingPieces, stored.getMaxStackSize());
+        ItemStack result = stored.copy();
         result.setCount(count);
-
-        int leftover = remaining - count;
-        if (leftover == 0) {
+        pendingPieces -=  count;
+        if(pendingPieces == 0){
             removeItemNoUpdate(OUTPUT);
-        }
-        else {
-            Material rest = new Material(batch.comp(), batch.purity(), leftover, batch.name(), batch.blazeShare());
-            setItem(OUTPUT, AlloyBillet.ITEM.cast(rest));
         }
 
         setItem(RESULT, result);
@@ -124,7 +120,7 @@ public final class FurnaceInventory extends SimpleContainer {
     }
 
     public boolean start() {
-        if (furnace.isRunning() || !getItem(OUTPUT).isEmpty() || !getItem(RESULT).isEmpty()) {
+        if (furnace.isRunning() || pendingPieces > 0 || !getItem(OUTPUT).isEmpty() || !getItem(RESULT).isEmpty()) {
             return false;
         }
 

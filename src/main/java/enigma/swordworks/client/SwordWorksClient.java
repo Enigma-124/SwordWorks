@@ -9,5 +9,6 @@ public final class SwordWorksClient implements ClientModInitializer {
     public void onInitializeClient() {
         MenuScreens.register(enigma.swordworks.material.BladeForge.MENU, ForgeScreen::new);
         MenuScreens.register(SwordWorks.ALLOY_FURNACE_MENU,AlloyFurnaceScreen::new);
+        BladeRenderer.register();
     }
 }

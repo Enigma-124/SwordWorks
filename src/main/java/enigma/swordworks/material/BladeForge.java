@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NonNull;
 
 public final class BladeForge extends Block {
     public static BladeForge BLOCK;
@@ -57,8 +58,8 @@ public final class BladeForge extends Block {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level,
-                                               BlockPos pos, Player player, BlockHitResult hit) {
+    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level,
+                                                        @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hit) {
         if (player instanceof ServerPlayer server) {
             server.openMenu(new SimpleMenuProvider((id, inv, owner) ->
                     new ForgeMenu(id, inv, ContainerLevelAccess.create(level, pos)), getName()));
