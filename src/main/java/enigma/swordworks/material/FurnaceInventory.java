@@ -8,6 +8,8 @@ import enigma.swordworks.block.AlloyFurnaceBlock;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;;
 
 public final class FurnaceInventory extends SimpleContainer {
 
@@ -37,17 +39,20 @@ public final class FurnaceInventory extends SimpleContainer {
                     ItemStack.CODEC.optionalFieldOf("result")
                             .forGetter(inv -> inv.savedStack(RESULT)),
                     Codec.intRange(0, Integer.MAX_VALUE)
-                            .optionalFieldOf("pending_pieces", 0).forGetter(inv -> inv.pendingPieces)
+                            .optionalFieldOf("pending_pieces", 0).forGetter(inv -> inv.pendingPieces),
+                    ItemStack.CODEC.listOf()
+                            .optionalFieldOf("reserved", List.of()).forGetter(inv -> inv.reserved)
             ).apply(instance, FurnaceInventory::new));
 
     public FurnaceInventory() {
-        this(new AlloyFurnace(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),0);
+        this(new AlloyFurnace(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),Optional.empty(),0, List.of());
     }
 
-    private FurnaceInventory(AlloyFurnace furnace,Optional<ItemStack> input,Optional<ItemStack> output,Optional<ItemStack> fuel,Optional<ItemStack> input2,Optional<ItemStack> input3,Optional<ItemStack> result,int pendingPieces) {
+    private FurnaceInventory(AlloyFurnace furnace,Optional<ItemStack> input,Optional<ItemStack> output,Optional<ItemStack> fuel,Optional<ItemStack> input2,Optional<ItemStack> input3,Optional<ItemStack> result,int pendingPieces, List<ItemStack> reserved) {
         super(6);
         this.furnace = furnace;
         this.pendingPieces = pendingPieces;
+        this.reserved.addAll(reserved);
 
         input.ifPresent(stack -> setItem(INPUT, stack));
         output.ifPresent(stack -> setItem(OUTPUT, stack));
@@ -64,6 +69,7 @@ public final class FurnaceInventory extends SimpleContainer {
 
     private final AlloyFurnace furnace;
     private int pendingPieces;
+    private final List<ItemStack> reserved = new ArrayList<>();
     private Runnable onChange;
 
     public void onChange(Runnable action) {
@@ -95,6 +101,7 @@ public final class FurnaceInventory extends SimpleContainer {
                 return;
             }
             Material batch = furnace.finish();
+            reserved.clear();
             pendingPieces = AlloyData.pieceCount(batch.amount());
             if(pendingPieces == 0){
                 setChanged();
@@ -138,7 +145,7 @@ public final class FurnaceInventory extends SimpleContainer {
         }
 
         if (!hasMaterial){
-             return false;
+            return false;
         }
 
         for (int slot : MATERIAL_SLOTS) {
@@ -148,7 +155,7 @@ public final class FurnaceInventory extends SimpleContainer {
             }
 
             MaterialInputs.addStack(furnace, stack);
-            removeItemNoUpdate(slot);
+            reserved.add(removeItemNoUpdate(slot));
         }
 
         furnace.start(furnace.processingTime());
@@ -165,5 +172,36 @@ public final class FurnaceInventory extends SimpleContainer {
         if(furnace.tick(fuel)){
             setChanged();
         }
+    }
+
+    public List<ItemStack> takeDrops() {
+        List<ItemStack> drops = new ArrayList<>();
+
+        for (int slot : MATERIAL_SLOTS) {
+            if (!getItem(slot).isEmpty()) {
+                drops.add(removeItemNoUpdate(slot));
+            }
+        }
+
+        if (!getItem(FUEL).isEmpty()) {
+            drops.add(removeItemNoUpdate(FUEL));
+        }
+
+        while (true) {
+            fillResult();
+            ItemStack result = removeItemNoUpdate(RESULT);
+
+            if (result.isEmpty()) {
+                break;
+            }
+            drops.add(result);
+        }
+
+        if (furnace.isRunning()) {
+            drops.addAll(reserved);
+        }
+
+        reserved.clear();
+        return drops;
     }
 }

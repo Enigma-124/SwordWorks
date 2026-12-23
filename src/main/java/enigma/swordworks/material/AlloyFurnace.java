@@ -127,12 +127,13 @@ public final class AlloyFurnace {
     }   
 
     public double purity() {
-        if (requiredTicks <= 0){
+        if (requiredTicks <= 0) {
             return 0.80;
         }
         int processed = Math.min(ticks, requiredTicks);
-        double gain = (0.20 * processed - qualityLoss) / requiredTicks;
-        return Math.round(Math.clamp(0.80 + gain, 0.80, 1.0)*1000)/1000;
+        double gain = (0.20 * processed - qualityLoss)/ requiredTicks;
+
+        return Math.round(Math.clamp(0.80 + gain, 0.80, 1.0) * 1000.0) / 1000.0;
     }
 
     public double progress(){

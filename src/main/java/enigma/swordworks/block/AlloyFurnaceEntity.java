@@ -122,6 +122,17 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         fuelDuration = duration;
         return true;
     }
+    @Override
+    public void preRemoveSideEffects(@NonNull BlockPos pos,@NonNull BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (!(getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+
+        for (ItemStack stack : inventory.takeDrops()) {
+            Containers.dropItemStack(level,pos.getX(),pos.getY(),pos.getZ(),stack);
+        }
+    }
 
     @Override
     protected void saveAdditional(@NonNull ValueOutput output) {
