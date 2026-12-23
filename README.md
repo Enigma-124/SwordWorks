@@ -2,16 +2,15 @@
 
 ## Features:
 
-1. Zinc and Tin ores have been added although they can currently only be use for making alloys.
-
-2. An dedicated furnace for alloy creation has also been added. The furnace is called Alloy Furnace(Unimaginative, I know but I am on a short notice). It can at a time smelt 3 metals or alloys into a new alloy with different properties and purity depending on processing time, fuel used and material used for creating the alloy.
-
-3. Using Blaze rods as the fuel for gives an extra bonus to the alloys properties.
-
-4. A Blade Forge for crafting your own unique blade with its own special properties     depending on shape and alloy used.
-
+1. Custom Alloys — Combine different materials in any proportion to create unique alloys.
+2. Alloy Furnace — Smelt base materials together to create different alloys.
+3. Custom Weapon Crafting — Design your own weapons in the 8×8 specialised crafting grid.
+4. Dynamic Weapon Statistics — Attack damage, attack speed and durability depend on the weapon’s shape and material composition.
+5. Dynamic Rendering — Weapons visually reflect their crafted shape and alloy colour.
+6. New Resources — Use the newly added materials of Zinc, Tin and Carbon to create more varieties of alloys.
 ## Gallery:
 
 ![alt text](image.png)
 ![alt text](image-1.png)
 ![alt text](image-2.png)
+<img width="960" height="540" alt="{B339C14C-0AF7-4F77-91A2-0DB8FFE56EA8}" src="https://github.com/user-attachments/assets/86bff0e2-5998-4c0d-aeda-7e4a5e52bd6e" />
