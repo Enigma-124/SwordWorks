@@ -8,7 +8,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class AlloyData {
-    public static final double PIECES_PER_INGOT = 4.5;
+    public static final double PIECES_PER_INGOT = 3.5;
 
     private static final Codec<Material> MATERIAL_CODEC =RecordCodecBuilder.create(instance -> instance.group(
                 Codec.unboundedMap(

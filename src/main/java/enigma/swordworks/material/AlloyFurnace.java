@@ -123,8 +123,7 @@ public final class AlloyFurnace {
     }
 
     public int processingTime() {
-        int ingots = Math.max(1,Math.toIntExact(Math.round(amount)));
-        return 240 + 20 * (ingots - 1);
+        return Math.max(1, (int) Math.ceil(amount * 200.0));
     }   
 
     public double purity() {

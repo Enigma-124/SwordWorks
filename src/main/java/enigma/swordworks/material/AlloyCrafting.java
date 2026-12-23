@@ -105,22 +105,24 @@ public final class AlloyCrafting {
             return ItemStack.EMPTY;
         }
 
-        var sword = product(
-                SWORD,
-                1,
-                alloy,
-                shape.cells() / AlloyData.PIECES_PER_INGOT
-        );
+        var sword = product(SWORD, 1, alloy, shape.cells() / AlloyData.PIECES_PER_INGOT);
 
-        double breadth = Math.min(1.0,2.0 * (shape.joints() - shape.cells() + 1) / (shape.cells() - 1));
+        double breadth = Math.clamp(2.0 * (shape.joints() - shape.cells() + 1) / (shape.cells() - 1), 0.0, 1.0);
         double length = Math.min(1.0, shape.span() / 7.0);
-        double curve = Math.min(1.0, shape.imbalance() / 1.5);
         double bulk = Math.min(1.0, (shape.cells() - 2) / 30.0);
-        double damage = 0.05 + 0.97 * alloy.hardness() + 0.28 * length + 0.60 * breadth;
+        double imbalance = Math.min(1.0, shape.imbalance() / 2.0);
+        int branches = Math.min(4, Math.max(0, shape.tips() - 1));
 
-        double speed = Math.clamp(1.90 - 0.028 * alloy.density() - 0.10 * length - 0.30 * breadth + 0.12 * curve - 0.12 * bulk, 0.85,1.85);
+        double hardness = alloy.hardness();
+        double toughness = alloy.toughness();
+        double density = alloy.density();
 
-        int durability = (int) Math.round(50 + alloy.toughness() * (36 + 0.7 * shape.cells()+ shape.joints() * 0.8));
+        double cuttingPower = 0.67 * Math.min(hardness, 6.0) + 0.29 * Math.max(0.0, hardness - 6.0);
+        double damage = 1.35 + cuttingPower + 0.65 * length + 1.00 * breadth - 0.15 * branches;
+        double speed = Math.clamp(2.00 - 0.026 * density - 0.15 * length - 0.27 * breadth - 0.16 * bulk - 0.08 * imbalance - 0.04 * branches, 0.80, 1.90);
+        double structure = 36 + 0.7 * shape.cells() + 0.8 * shape.joints();
+
+        int durability = (int) Math.round(50 + toughness * structure * (1.0 - 0.06 * branches));
 
         var modifiers = sword.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).withModifierAdded(
             Attributes.ATTACK_DAMAGE,

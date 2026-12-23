@@ -6,8 +6,9 @@ import java.util.function.ToDoubleFunction;
 public record Material(Map<MaterialType, Double> comp, double purity, double amount, String name, double blazeShare) {
     public static final double MAX_BLAZE_BONUS = 0.10;
 
-    private static final double MAX_ALLOY_BONUS = 0.25;
-    private static final double FULL_SHARE = 0.10;
+    private static final double MAX_ALLOY_BONUS = 0.20;
+    private static final double FULL_SHARE = 0.25;
+    private static final double FULL_MIX = 0.20;
 
     public Material(Map<MaterialType, Double> comp, double purity, double amount, String name) {
         this(comp, purity, amount, name, 0.0);
@@ -57,26 +58,7 @@ public record Material(Map<MaterialType, Double> comp, double purity, double amo
     }
 
     public double hardness() {
-        double average = weightedAverage(MaterialType::hardness);
-        double base = average;
-        double largestShare = 0.0;
-
-        for (var entry : comp.entrySet()) {
-            double share = entry.getValue();
-            double hardness = entry.getKey().hardness();
-
-            double contribution = Math.min(1.0, share / FULL_SHARE);
-            double candidate = average + (hardness - average) * contribution;
-
-            base = Math.max(base, candidate);
-            largestShare = Math.max(largestShare, share);
-        }
-
-        double secondaryShare = 1.0 - largestShare;
-        double mixing = Math.min(1.0, secondaryShare / FULL_SHARE);
-        double alloyBonus = MAX_ALLOY_BONUS * mixing;
-
-        return base * (1.0 + alloyBonus) * statMultiplier();
+        return alloyStat(MaterialType::hardness);
     }
 
     public double density() {
@@ -84,7 +66,30 @@ public record Material(Map<MaterialType, Double> comp, double purity, double amo
     }
 
     public double toughness() {
-        return weightedAverage(MaterialType::toughness) * statMultiplier();
+        return alloyStat(MaterialType::toughness);
+    }
+
+    private double alloyStat(ToDoubleFunction<MaterialType> property) {
+        double average = weightedAverage(property);
+        double base = average;
+        double largestShare = 0.0;
+
+        for (var entry : comp.entrySet()) {
+            double share = entry.getValue();
+            double value = property.applyAsDouble(entry.getKey());
+
+            double contribution = Math.min(1.0, share / FULL_SHARE);
+            double candidate = average + (value - average) * contribution;
+
+            base = Math.max(base, candidate);
+            largestShare = Math.max(largestShare, share);
+        }
+
+        double secondaryShare = 1.0 - largestShare;
+        double mixing = Math.clamp(secondaryShare / FULL_SHARE, 0.0, 1.0);
+        double bonus =1.0+ MAX_ALLOY_BONUS * mixing;
+
+        return base * bonus * statMultiplier();
     }
 
     private double statMultiplier() {
