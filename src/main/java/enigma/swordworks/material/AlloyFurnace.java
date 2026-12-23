@@ -132,7 +132,7 @@ public final class AlloyFurnace {
         }
         int processed = Math.min(ticks, requiredTicks);
         double gain = (0.20 * processed - qualityLoss) / requiredTicks;
-        return Math.clamp(0.80 + gain, 0.80, 1.0);
+        return Math.round(Math.clamp(0.80 + gain, 0.80, 1.0)*1000)/1000;
     }
 
     public double progress(){
@@ -148,7 +148,7 @@ public final class AlloyFurnace {
         }
 
         double purity = purity();
-        double blazeShare = blazeTicks / (double) requiredTicks;
+        double blazeShare = Math.round(blazeTicks * 1000.0 / requiredTicks) / 1000.0;
 
         Map<MaterialType, Double> comp = new LinkedHashMap<>();
 

@@ -77,7 +77,6 @@ public record Material(Map<MaterialType, Double> comp, double purity, double amo
         for (var entry : comp.entrySet()) {
             double share = entry.getValue();
             double value = property.applyAsDouble(entry.getKey());
-
             double contribution = Math.min(1.0, share / FULL_SHARE);
             double candidate = average + (value - average) * contribution;
 
@@ -86,8 +85,8 @@ public record Material(Map<MaterialType, Double> comp, double purity, double amo
         }
 
         double secondaryShare = 1.0 - largestShare;
-        double mixing = Math.clamp(secondaryShare / FULL_SHARE, 0.0, 1.0);
-        double bonus =1.0+ MAX_ALLOY_BONUS * mixing;
+        double mixing = Math.clamp(secondaryShare / FULL_MIX, 0.0, 1.0);
+        double bonus = 1.0 + MAX_ALLOY_BONUS * mixing;
 
         return base * bonus * statMultiplier();
     }

@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "swordworks:tin_ore",
-    "swordworks:zinc_ore"
+    "swordworks:zinc_ore",
+    "swordworks:alloy_furnace",
+    "swordworks:blade_forge"
   ]
 }

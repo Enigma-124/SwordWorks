@@ -34,7 +34,7 @@ public record BladeShape(int cells, double span, double imbalance, int joints, i
             lateral += x;
             farthest = Math.max(farthest, Math.hypot(x, y));
             int neighbours = 0;
-            if(column > 0 && (mask & (1L << (i-2))) != 0){
+            if(column > 0 && (mask & (1L << (i-1))) != 0){
                 neighbours++;
             }
             if(column < 7 && (mask & (1L << (i+1))) != 0){

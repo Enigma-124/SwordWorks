@@ -46,21 +46,27 @@ public final class AlloyFurnaceEntity extends BlockEntity {
         }
 
         inventory.fillResult();
-
         var batch = inventory.batch();
         boolean processing = batch.isRunning() && !batch.isReady();
+
+        if (fuelTicks <= 0 && !processing) {
+            setLit(level, false);
+            return;
+        }
 
         if (fuelTicks > 0) {
             fuelTicks--;
             if (fuelTicks == 0) {
                 fuel = Fuel.NONE;
             }
+            setChanged();
         }
 
         if (fuelTicks == 0 && processing) {
-            lightFuel(level);
+            if (lightFuel(level)) {
+                setChanged();
+            }
         }
-
         boolean burning = fuelTicks > 0;
         setLit(level, burning);
 
@@ -70,7 +76,6 @@ public final class AlloyFurnaceEntity extends BlockEntity {
                 inventory.fillResult();
             }
         }
-        setChanged();
     }
 
     private void setLit(ServerLevel level, boolean lit){
