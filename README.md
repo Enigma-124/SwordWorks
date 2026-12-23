@@ -10,7 +10,12 @@
 6. New Resources — Use the newly added materials of Zinc, Tin and Carbon to create more varieties of alloys.
 ## Gallery:
 
-![alt text](image.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
-<img width="960" height="540" alt="{B339C14C-0AF7-4F77-91A2-0DB8FFE56EA8}" src="https://github.com/user-attachments/assets/86bff0e2-5998-4c0d-aeda-7e4a5e52bd6e" />
+![alt text](image_1.png)
+![alt text](image_2.png)
+![alt text](image_3.png)
+![alt text](image_4.png)
+![alt text](image_5.png)
+![alt text](image_6.png)
+![alt text](image_7.png)
+![alt text](image_8.png)
+![alt text](image_9.png)
